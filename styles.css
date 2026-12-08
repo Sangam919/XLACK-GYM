@@ -508,3 +508,89 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   .ex-card { grid-template-columns: 112px 1fr auto; gap: 10px; }
   .user-pill .user-meta { display: none; }
 }
+
+/* SMOOTH ANIMATIONS & POLISH */
+@keyframes xlackFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes xlackSoftGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(224, 34, 43, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 22px 2px rgba(224, 34, 43, 0.22);
+  }
+}
+
+.auth-card,
+.panel:not(.hide),
+.modal:not(.hide) {
+  animation: xlackFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card,
+.ex-card,
+.photo-card,
+.meal-card,
+.muscle-card,
+.wiki-card,
+.stat-card,
+.metric-card {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.22s ease,
+              box-shadow 0.22s ease,
+              background-color 0.22s ease;
+}
+
+.ex-card:hover,
+.photo-card:hover,
+.meal-card:hover,
+.muscle-card:hover,
+.wiki-card:hover,
+.stat-card:hover,
+.metric-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--red);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 14px rgba(224, 34, 43, 0.14);
+}
+
+.btn-primary,
+.btn-ghost,
+.nav-btn,
+.tab-btn {
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(224, 34, 43, 0.32);
+}
+
+.btn-primary:active,
+.btn-ghost:active,
+.nav-btn:active,
+.tab-btn:active {
+  transform: scale(0.97);
+}
+
+.logo span {
+  display: inline-block;
+  animation: xlackSoftGlow 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
